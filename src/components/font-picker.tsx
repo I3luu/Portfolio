@@ -1,8 +1,8 @@
 /* Preview only: lets Brandon compare heading fonts. Remove before this goes live. */
 export type FontKey = 'sans' | 'serif' | 'wide';
-export const fonts: Record<FontKey, { label: string; family?: string; weight?: number; spacing?: number }> = {
-  sans: { label: 'Clean', family: "'Red Hat Display', sans-serif", weight: 900 },
-  serif: { label: 'Elegant', family: "'Bodoni Moda', serif", weight: 700 },
+export const fonts: Record<FontKey, { label: string }> = {
+  sans: { label: 'Clean' },
+  serif: { label: 'Elegant' },
   wide: { label: 'Wide' },
 };
 export function FontPicker({ value, onChange }: { value: FontKey; onChange: (f: FontKey) => void }) {

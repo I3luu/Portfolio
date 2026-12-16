@@ -1,10 +1,8 @@
 import { useEffect, useState, type PointerEvent } from 'react';
 import { TopographicFlow } from './components/drops/topographic-flow';
-import { RefractedText } from './components/drops/refracted-text';
-import { ChromaticButton } from './components/drops/chromatic-button';
 import { FanGallery } from './components/drops/fan-gallery';
 import { Climb } from './components/climb';
-import { FontPicker, fonts, type FontKey } from './components/font-picker';
+import { FontPicker, type FontKey } from './components/font-picker';
 import { about, profile, projects } from './content';
 
 const nav = [
@@ -12,8 +10,7 @@ const nav = [
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
 ];
-/* one fixed color, so the white label stays readable the whole time */
-const glow = { color: '#d8290f', fixedColor: true, intensity: 1.05, style: { height: 58, padding: '0 28px', font: "600 18px 'Red Hat Text', sans-serif" } };
+const btn = 'inline-block rounded-xl bg-trail px-7 py-4 font-bold text-ink transition-colors hover:bg-paper';
 const wrap = 'mx-auto w-full max-w-[1240px] px-5';
 
 function Header() {
@@ -33,29 +30,20 @@ function Header() {
   );
 }
 
-function Hero({ font }: { font: FontKey }) {
-  const f = fonts[font];
+function Hero() {
   return (
     <section id="top">
       <TopographicFlow preset="survey" height="100svh" className="w-full" lineColor="#dfe4da" accentColor="#ff6b3d" opacity={1} scale={330} lineWidth={1.25}>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_32%_52%,#080909_30%,#08090900_100%)]" />
         <div className={`relative flex min-h-[100svh] flex-col justify-center pt-16 pb-16 ${wrap}`}>
-          <h1 aria-label={profile.name} className="-ml-1 flex w-full flex-col">
-            {profile.name.split(' ').map((word) => (
-              <RefractedText
-                key={word + font}
-                text={font === 'wide' ? word.toUpperCase() : word}
-                stagger={0.4}
-                fontSize={font === 'wide' ? 'clamp(2.5rem, 9.6vw, 8.4rem)' : 'clamp(4rem, 13.5vw, 11.5rem)'}
-                {...(f.family ? { fontFamily: f.family, fontWeight: f.weight } : {})}
-              />
-            ))}
+          <h1 className="head hero-name">
+            {profile.name.split(' ').map((word) => <span key={word} className="block">{word}</span>)}
           </h1>
           <p className="mt-8 max-w-xl text-xl text-paper sm:text-[1.4rem] sm:leading-normal">
             Army veteran turned software engineer in St. Louis. I build full-stack web apps and keep databases running.
           </p>
           <div className="pointer-events-auto mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 text-lg font-medium">
-            <ChromaticButton {...glow} onClick={() => document.getElementById('work')?.scrollIntoView()}>View my work</ChromaticButton>
+            <a href="#work" className={btn}>View my work</a>
             <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="lnk py-2">Résumé</a>
             <a href="#contact" className="lnk py-2">Get in touch</a>
           </div>
@@ -143,7 +131,7 @@ function Contact() {
           <h2 className="head max-w-4xl text-[clamp(2.5rem,6.4vw,5.6rem)]">Looking for a developer who learns fast? Let's talk.</h2>
           <a href={`mailto:${profile.email}`} className="lnk pointer-events-auto mt-9 self-start text-[clamp(1.15rem,2.6vw,1.8rem)] font-medium">{profile.email}</a>
           <div className="pointer-events-auto mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-lg font-medium">
-            <ChromaticButton {...glow} entrance="none" onClick={() => (window.location.href = `mailto:${profile.email}`)}>Say hello</ChromaticButton>
+            <a href={`mailto:${profile.email}`} className={btn}>Say hello</a>
             {profile.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="lnk py-2">{s.label}</a>)}
           </div>
         </div>
@@ -159,7 +147,7 @@ export default function App() {
     <>
       <Header />
       <main>
-        <Hero font={font} />
+        <Hero />
         <Work />
         <About />
         <Climb />
