@@ -36,6 +36,13 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'Big Dog Booch',
+    description: 'A concept 3D storefront for a made-up kombucha brand. The can spins, cracks open and splits apart as you scroll, with a pack builder and a working cart. Built with Claude as my AI coding partner.',
+    tags: ['Three.js', 'JavaScript', 'CSS'],
+    image: 'projects/big-dog-booch.jpg',
+    href: 'big-dog-booch/',
+  },
+  {
     title: 'Pokémon Team Builder',
     description: 'A Flask app on the PokeAPI: search Pokémon, build and save a team of up to six, and compare any two head-to-head.',
     tags: ['Python', 'Flask', 'REST API'],
