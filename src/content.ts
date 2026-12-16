@@ -53,7 +53,7 @@ export const projects: Project[] = [
     title: 'Groomer Portfolio',
     description: 'A responsive site for a professional dog groomer with an animated gallery and lightbox, testimonials and scroll animations.',
     tags: ['HTML', 'CSS', 'JavaScript', 'AOS'],
-    image: 'projects/groomer.png',
+    image: 'projects/groomer.jpg',
     href: 'https://github.com/I3luu/Grooming-Portfolio',
   },
   {
