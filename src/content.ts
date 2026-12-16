@@ -18,7 +18,7 @@ export const about = {
     "Hi, I'm Brandon. I spent four years in the U.S. Army keeping secure communications running between installations, then moved into tech as a database administrator and software developer supporting government projects.",
     "I just finished my B.S. in Information Technology, and I'm most confident with Python, JavaScript/React, HTML and CSS, with hands-on SQL experience in PostgreSQL and Oracle. What I take the most pride in is my adaptability and my love of learning new things.",
   ],
-  skills: ['JavaScript', 'React', 'Python', 'Flask', 'HTML5 / CSS3', 'PostgreSQL', 'Oracle', 'MySQL', 'Git'],
+  skills: ['JavaScript', 'React', 'Python', 'Flask', 'HTML5 / CSS3', 'PostgreSQL', 'Oracle', 'MySQL', 'Git', 'Figma'],
   education: [
     { school: 'American Public University System', degree: 'B.S. Information Technology', year: '2026' },
     { school: 'University of Maryland', degree: 'A.A. Computer Studies', year: '2022' },
