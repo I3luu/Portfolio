@@ -67,7 +67,7 @@ function contours(level: number): Loop[] {
 }
 
 const way = [[0.16, 0.86], [0.25, 0.79], [0.36, 0.76], [0.47, 0.75], [0.58, 0.72], [0.69, 0.66], [0.71, 0.57], [0.64, 0.5], [0.57, 0.47], [0.49, 0.45], [0.46, 0.4], [0.5, 0.34]];
-const STOPS = [0.2, 0.5, 0.76, 1];
+const STOPS = [0.16, 0.4, 0.6, 0.8, 1];
 const trail: [number, number][] = [];
 for (let i = 0; i < way.length - 1; i++) {
   const [a, b, c, d] = [way[Math.max(0, i - 1)], way[i], way[i + 1], way[Math.min(way.length - 1, i + 2)]];
@@ -134,7 +134,7 @@ export function Climb() {
         g.stroke();
       }
       // trail so far, then the part still ahead as dashes
-      const at = p < 0 ? (1 + p) * STOPS[0] : STOPS[Math.floor(p)] + (STOPS[Math.min(3, Math.floor(p) + 1)] - STOPS[Math.floor(p)]) * (p % 1);
+      const at = p < 0 ? (1 + p) * STOPS[0] : STOPS[Math.floor(p)] + (STOPS[Math.min(STOPS.length - 1, Math.floor(p) + 1)] - STOPS[Math.floor(p)]) * (p % 1);
       const end = at * (trail.length - 1);
       const T = trail.map(([x, y]) => P(x, y, Math.max(0, height(x, y)) + 0.012));
       const line = (a: number, b: number) => { g.beginPath(); for (let i = a; i <= b; i++) g.lineTo(T[i][0], T[i][1]); g.stroke(); };
@@ -147,7 +147,7 @@ export function Climb() {
         g.beginPath(); g.arc(x, y, on ? 8 : 6, 0, 7); g.fillStyle = on ? '#ff6b3d' : '#080909'; g.fill();
         g.lineWidth = 3; g.strokeStyle = on ? '#f4f2ee' : '#ff6b3d'; g.stroke();
         const tag = tags.current[i]!;
-        tag.style.transform = `translate(${i === 3 ? x - tag.offsetWidth - 14 : Math.min(w - tag.offsetWidth - 8, x + 16)}px,${y - 34}px)`;
+        tag.style.transform = `translate(${i === 0 || i === STOPS.length - 1 ? Math.max(4, x - tag.offsetWidth - 14) : Math.min(w - tag.offsetWidth - 8, x + 16)}px,${y - 34}px)`;
         tag.style.opacity = on ? '1' : '0';
       });
       const now = Math.round(Math.max(0, p));
@@ -179,14 +179,11 @@ export function Climb() {
   return (
     <section id="experience" ref={root} className="relative scroll-mt-16 pt-24">
       <div className="mx-auto max-w-[1240px] px-5">
-        <h2 className="head text-[clamp(2.4rem,5.4vw,4.6rem)]">The climb so far</h2>
-        <p className="mt-5 max-w-xl text-lg text-muted">
-          It starts at the bottom of the hill and works up. In a hurry? <a className="lnk text-paper" href="#latest">Skip to my most recent job</a>.
-        </p>
+        <h2 className="head mb-6 text-[clamp(2.4rem,5.4vw,4.6rem)]">Experience</h2>
       </div>
       <div className="mx-auto grid max-w-[1240px] px-5 min-[900px]:grid-cols-[1.35fr_1fr] min-[900px]:gap-12">
         <div className="sticky top-16 z-10 h-[44svh] bg-ink min-[900px]:h-[calc(100svh-4rem)]">
-          <canvas ref={canvas} className="absolute inset-0 h-full w-full" role="img" aria-label="A mountain drawn in contour lines, with a trail climbing through four jobs" />
+          <canvas ref={canvas} className="absolute inset-0 h-full w-full" role="img" aria-label="A mountain drawn in contour lines, with a trail climbing through five jobs" />
           {jobs.map((j, i) => (
             <span key={j.org} aria-hidden="true" ref={(e) => { tags.current[i] = e; }} className="pointer-events-none absolute top-0 left-0 rounded-md bg-paper px-2.5 py-0.5 text-sm font-bold whitespace-nowrap text-ink opacity-0 transition-opacity duration-300">
               {j.org}

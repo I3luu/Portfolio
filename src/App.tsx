@@ -1,8 +1,7 @@
-import { useEffect, useState, type PointerEvent } from 'react';
+import type { PointerEvent } from 'react';
 import { TopographicFlow } from './components/drops/topographic-flow';
 import { FanGallery } from './components/drops/fan-gallery';
 import { Climb } from './components/climb';
-import { FontPicker, type FontKey } from './components/font-picker';
 import { about, profile, projects } from './content';
 
 const nav = [
@@ -44,7 +43,7 @@ function Hero() {
           </p>
           <div className="pointer-events-auto mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 text-lg font-medium">
             <a href="#work" className={btn}>View my work</a>
-            <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="lnk py-2">Résumé</a>
+            <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="lnk py-2">Resume</a>
             <a href="#contact" className="lnk py-2">Get in touch</a>
           </div>
         </div>
@@ -128,7 +127,7 @@ function Contact() {
       <TopographicFlow preset="survey" height="92svh" lineStyle="dashed" className="w-full" lineColor="#dfe4da" accentColor="#ff6b3d" opacity={1} scale={330} lineWidth={1.25}>
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(#080909,#08090900_30%),radial-gradient(ellipse_75%_55%_at_32%_52%,#080909_30%,#08090900_100%)]" />
         <div className={`relative flex min-h-[92svh] flex-col justify-center py-24 ${wrap}`}>
-          <h2 className="head max-w-4xl text-[clamp(2.5rem,6.4vw,5.6rem)]">Looking for a developer who learns fast? Let's talk.</h2>
+          <h2 className="head max-w-4xl text-[clamp(2.5rem,6.4vw,5.6rem)]">Need a dev? Let's talk.</h2>
           <a href={`mailto:${profile.email}`} className="lnk pointer-events-auto mt-9 self-start text-[clamp(1.15rem,2.6vw,1.8rem)] font-medium">{profile.email}</a>
           <div className="pointer-events-auto mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-lg font-medium">
             <a href={`mailto:${profile.email}`} className={btn}>Say hello</a>
@@ -141,8 +140,6 @@ function Contact() {
 }
 
 export default function App() {
-  const [font, setFont] = useState<FontKey>('sans');
-  useEffect(() => { document.documentElement.dataset.font = font; }, [font]);
   return (
     <>
       <Header />
@@ -153,8 +150,7 @@ export default function App() {
         <Climb />
         <Contact />
       </main>
-      <footer className={`${wrap} pt-8 pb-24 text-muted`}>© {new Date().getFullYear()} {profile.name}, St. Louis, MO</footer>
-      <FontPicker value={font} onChange={setFont} />
+      <footer className={`${wrap} py-8 text-muted`}>© {new Date().getFullYear()} {profile.name}, St. Louis, MO</footer>
     </>
   );
 }

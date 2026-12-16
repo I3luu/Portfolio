@@ -9,7 +9,7 @@ export const profile = {
   socials: [
     { label: 'GitHub', href: 'https://github.com/I3luu' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/brandon-robinson-0b0880247/' },
-    { label: 'Résumé', href: 'resume.pdf' },
+    { label: 'Resume', href: 'resume.pdf' },
   ],
 };
 
@@ -73,6 +73,7 @@ export const projects: Project[] = [
 ];
 
 export const experience = [
+  { period: 'Dec 2024 - Present', title: 'Web Developer', org: 'Freelance', note: 'Designing and building websites for small businesses, from the first sketch to launch.' },
   { period: 'Jan 2023 - Nov 2024', title: 'Database Administrator / Software Developer', org: 'NGA', note: 'Daily PostgreSQL maintenance with PGAdmin and Oracle tools, scripting for internal projects, and export features that improved reporting workflows.' },
   { period: 'Mar 2023 - Oct 2023', title: 'Site Reliability Engineer', org: 'Moonshot Labs', note: 'Operational scripting and reliability work on government-focused projects, keeping application environments stable and secure.' },
   { period: 'Nov 2019 - Mar 2023', title: 'Signal Communications Specialist', org: 'U.S. Army', note: 'Kept secure radio communications running between installations, led a three-person team, and ran daily COMSEC checks.' },

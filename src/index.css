@@ -10,25 +10,16 @@
   --font-sans: 'Red Hat Text', ui-sans-serif, system-ui, sans-serif;
 }
 
-:root {
-  --head: 'Red Hat Display', sans-serif;
-  --head-w: 800;
-  --head-s: 100%;
-  --head-ls: -0.03em;
-}
-[data-font='serif'] { --head: 'Bodoni Moda', serif; --head-w: 600; --head-ls: -0.02em; }
-[data-font='wide'] { --head: 'Archivo', sans-serif; --head-w: 800; --head-s: 125%; --head-ls: -0.02em; }
-
 html { scroll-behavior: smooth; background: var(--color-ink); }
 body { background: var(--color-ink); color: var(--color-paper); font-size: 17px; line-height: 1.6; overflow-x: clip; }
 ::selection { background: var(--color-trail); color: #080909; }
 :focus-visible { outline: 3px solid var(--color-trail); outline-offset: 4px; border-radius: 4px; }
 
 .head {
-  font-family: var(--head);
-  font-weight: var(--head-w);
-  font-stretch: var(--head-s);
-  letter-spacing: var(--head-ls);
+  font-family: 'Archivo', sans-serif;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
   line-height: 1.04;
   text-wrap: balance;
 }
@@ -49,6 +40,4 @@ p { text-wrap: pretty; }
   .booch img, .row img { transition: none; transform: none !important; }
 }
 
-.hero-name { font-size: clamp(4.2rem, 17.5vw, 14.5rem); line-height: 0.9; margin-left: -0.05em; }
-[data-font='serif'] .hero-name { font-size: clamp(4rem, 16.5vw, 13.5rem); }
-[data-font='wide'] .hero-name { font-size: clamp(2.6rem, 11.6vw, 9.6rem); text-transform: uppercase; line-height: 0.95; }
+.hero-name { font-size: clamp(2.6rem, 11.6vw, 9.6rem); line-height: 0.95; text-transform: uppercase; margin-left: -0.05em; }
