@@ -51,7 +51,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Groomer Portfolio',
-    description: 'A dog groomer's site styled like a vintage field guide, with fur you can brush, cut-out dog portraits and before and after photos you comb across. Built with Claude as my AI coding partner.',
+    description: "A dog groomer's site styled like a vintage field guide, with fur you can brush, cut-out dog portraits and before and after photos you comb across. Built with Claude as my AI coding partner.",
     tags: ['HTML', 'CSS', 'JavaScript', 'WebGL'],
     image: 'projects/groomer.jpg',
     href: 'https://github.com/I3luu/Grooming-Portfolio',
