@@ -81,12 +81,12 @@ function Work() {
         </article>
         <ul className="mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2">
           {rest.map((p) => (
-            <li key={p.title}>
+            <li key={p.title} className={p.wide ? 'sm:col-span-2' : undefined}>
               <a href={p.href ?? '#'} target="_blank" rel="noreferrer" className="row block">
-                <span className="block overflow-hidden rounded-xl"><img src={p.image} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover object-top" /></span>
+                <span className="block overflow-hidden rounded-xl"><img src={p.image} alt="" loading="lazy" className={`w-full object-cover object-top ${p.wide ? 'aspect-[16/9] sm:aspect-[64/33]' : 'aspect-[16/9]'}`} /></span>
                 <h3 className="head mt-5 text-[clamp(1.6rem,2.6vw,2.1rem)]">{p.title}</h3>
                 <p className="mt-2 text-muted">{p.description}</p>
-                <p className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1"><span>{p.tags.join(', ')}</span><span className="lnk font-semibold">See the code</span></p>
+                <p className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1"><span>{p.tags.join(', ')}</span><span className="lnk font-semibold">{p.cta ?? 'See the code'}</span></p>
               </a>
             </li>
           ))}

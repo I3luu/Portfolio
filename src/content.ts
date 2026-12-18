@@ -32,6 +32,8 @@ export type Project = {
   tags: string[];
   image: string;
   href?: string;
+  cta?: string;
+  wide?: boolean;
 };
 
 export const projects: Project[] = [
@@ -41,6 +43,15 @@ export const projects: Project[] = [
     tags: ['Three.js', 'JavaScript', 'CSS'],
     image: 'projects/big-dog-booch.jpg',
     href: 'big-dog-booch/',
+  },
+  {
+    title: 'Nerd Alert!',
+    description: 'A playable comic about a nerd chasing a thieving magpie. Scroll to run the chase, then crack a cipher, flip binary switches, break into a safe and wire a trap to get your password back. Built with Claude as my AI coding partner.',
+    tags: ['JavaScript', 'SVG', 'Web Audio', 'CSS'],
+    image: 'projects/nerd-alert.jpg',
+    href: 'nerd-alert/',
+    cta: 'Play the game',
+    wide: true,
   },
   {
     title: 'Pokémon Team Builder',
