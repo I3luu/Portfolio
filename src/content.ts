@@ -46,7 +46,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Nerd Alert!',
-    description: 'A playable comic about a nerd chasing a thieving magpie. Scroll to run the chase, then crack a cipher, flip binary switches, break into a safe and wire a trap to get your password back.',
+    description: 'A playable comic about a nerd chasing a thieving magpie. Scroll to run the chase, then crack a cipher, flip binary switches, break into a safe and wire a trap to get Dot\'s password back.',
     tags: ['JavaScript', 'SVG', 'Web Audio', 'CSS'],
     image: 'projects/nerd-alert.jpg',
     href: 'nerd-alert/',
