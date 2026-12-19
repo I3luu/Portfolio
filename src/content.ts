@@ -46,7 +46,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Nerd Alert!',
-    description: 'A playable comic about a nerd chasing a thieving magpie. Scroll to run the chase, then crack a cipher, flip binary switches, break into a safe and wire a trap to get your password back. Built with Claude as my AI coding partner.',
+    description: 'A playable comic about a nerd chasing a thieving magpie. Scroll to run the chase, then crack a cipher, flip binary switches, break into a safe and wire a trap to get your password back.',
     tags: ['JavaScript', 'SVG', 'Web Audio', 'CSS'],
     image: 'projects/nerd-alert.jpg',
     href: 'nerd-alert/',
@@ -62,7 +62,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Groomer Portfolio',
-    description: "A dog groomer's site styled like a vintage field guide, with fur you can brush, cut-out dog portraits and before and after photos you comb across. Built with Claude as my AI coding partner.",
+    description: "A dog groomer's site styled like a vintage field guide, with fur you can brush, cut-out dog portraits and before and after photos you comb across.",
     tags: ['HTML', 'CSS', 'JavaScript', 'WebGL'],
     image: 'projects/groomer.jpg',
     href: 'https://github.com/I3luu/Grooming-Portfolio',
